@@ -17,13 +17,15 @@ The full working application source is currently maintained in a local project w
 - Guarded detail-screen Back navigation.
 - Server settings include a connection test for the API `/health` endpoint and optional `/providers` information.
 - Health-check validation rejects unrelated or empty JSON responses rather than reporting a false connection success.
-- Continue Watching now resolves a fresh stream URL before resuming, because upstream CDN links can expire; the saved detail slug is retained for stream re-resolution.
+- Continue Watching resolves a fresh stream URL before resuming, since upstream CDN links can expire.
+- Detail lookup fallback from slug to subject ID now normalizes the fallback payload instead of returning the raw API envelope.
+- Focused tests cover both current and legacy stream response shapes, search slug mapping, and detail fallback.
 
 ## Latest local verification
-- Focused Moviebox API tests: 6/6 passed (health success/failure, HTTP error, invalid URL, nested season parsing, and MP4 proxy URL mapping).
+- Focused Moviebox API tests: 9/9 passed (health success/failure, HTTP error, invalid URL, nested season parsing, MP4 proxy mapping, search mapping, legacy streams/headers, and detail fallback).
 - TypeScript syntax transpilation: 31 source files checked, 0 syntax errors.
 - `git diff --check`: passed.
-- Latest local commit: `8b6058a Improve Continue Watching stream recovery`.
+- Latest local commit: `c48ff5e Fix detail fallback normalization and expand API tests`.
 
 ## Remaining blockers / unverified work
 - `expo-video` is declared in `artifacts/mobile/package.json`, but the workspace pnpm lockfile has not been regenerated. Corepack could not reach the npm registry in the current environment.
