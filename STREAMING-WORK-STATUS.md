@@ -15,14 +15,14 @@ The full working application source is currently maintained in a local project w
 - Detail screen, season / episode selection, stream quality selection, and Expo Video player route.
 - Watch-history persistence and Continue Watching.
 - Guarded detail-screen Back navigation.
-- Server settings now include a connection test for the API `/health` endpoint and optional `/providers` information.
+- Server settings include a connection test for the API `/health` endpoint and optional `/providers` information.
 - Health-check validation rejects unrelated or empty JSON responses rather than reporting a false connection success.
 
 ## Latest local verification
-- Focused Moviebox connection tests: 4/4 passed (valid health response, invalid health payload, HTTP error, invalid URL).
+- Focused Moviebox API tests: 6/6 passed (health success/failure, HTTP error, invalid URL, nested season parsing, and MP4 proxy URL mapping).
 - TypeScript syntax transpilation: 31 source files checked, 0 syntax errors.
 - `git diff --check`: passed.
-- Latest local commit before this status update: `d553fc1 Add Moviebox server connection check`.
+- Latest local commit: `392961d test: cover Moviebox season and stream mapping`.
 
 ## Remaining blockers / unverified work
 - `expo-video` is declared in `artifacts/mobile/package.json`, but the workspace pnpm lockfile has not been regenerated. Corepack could not reach the npm registry in the current environment.
