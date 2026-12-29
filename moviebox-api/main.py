@@ -58,6 +58,23 @@ app = FastAPI(
 )
 
 
+API_KEY = os.environ.get("MOVIEBOX_API_KEY", "").strip()
+
+
+@app.middleware("http")
+async def require_api_key(request: Request, call_next):
+    # Only the hosting platform's liveness endpoint is public. The MP4 proxy
+    # accepts api_key in its query string for the Google Cast default receiver.
+    if request.url.path == "/health":
+        return await call_next(request)
+    if not API_KEY:
+        return JSONResponse(status_code=503, content={"detail": "Server API key is not configured"})
+    supplied = request.headers.get("x-api-key") or request.query_params.get("api_key") or ""
+    if not hmac.compare_digest(supplied, API_KEY):
+        return JSONResponse(status_code=401, content={"detail": "Invalid or missing API key"})
+    return await call_next(request)
+
+
 @app.middleware("http")
 async def reject_cross_origin_mutations(request: Request, call_next):
     if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
