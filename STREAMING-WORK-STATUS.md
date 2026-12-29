@@ -1,26 +1,36 @@
 # Death Note Streaming Development Status
 
-This branch tracks implementation status and preservation requirements. The complete working source archive is maintained separately as a project artifact; this document is not the application source tree.
+The full working application source is currently maintained in a local project workspace. This GitHub branch is a status/documentation branch and does not yet contain the complete application source tree.
 
-## Preserved requirements
-- Keep the existing diary storage key `@anime_diary_entries_v1`.
-- Keep the existing diary functionality and saved data intact.
-- Keep AniCast reference assets separate under `reference-materials/anicast/` (see the reference branch for its README/checksum notes).
-- Do not overwrite an existing installed app with an APK signed by a different certificate.
+## Current project decisions
+- App package remains `com.animedramamaster.diary`.
+- The existing diary experience should remain available, but preserving old local diary records is not a release requirement.
+- A new signing identity is acceptable; do not promise an in-place update over an older signed installation.
+- AniCast files are reference material only and must remain separate under `reference-materials/anicast/`.
+- Subtitles are deferred. Offline downloads are deferred unless they can be added with low complexity and reliable storage handling.
 
-## Implemented in the current working source archive
-- Streaming tab, Moviebox API home/search and Movies/Series/Anime category filtering.
-- Configurable API base URL saved locally.
-- Title details, episode selection, stream quality selection.
-- Expo Video player route and watch-history persistence.
+## Implemented in the local source workspace
+- Streaming tab with Moviebox home, search, and Movies / Series / Anime catalogue browsing.
+- Configurable API base URL stored locally.
+- Detail screen, season / episode selection, stream quality selection, and Expo Video player route.
+- Watch-history persistence and Continue Watching.
 - Guarded detail-screen Back navigation.
+- Server settings now include a connection test for the API `/health` endpoint and optional `/providers` information.
+- Health-check validation rejects unrelated or empty JSON responses rather than reporting a false connection success.
 
-## Not yet verified / remaining
-- `expo-video` has been added to the mobile package manifest, but the pnpm lockfile must be regenerated on a network-enabled runner.
-- Full dependency installation and TypeScript typecheck have not run in this environment.
-- Moviebox API endpoint response shapes, stream headers and subtitles need live-server validation.
-- Subtitle rendering and offline download management remain unfinished.
-- No new Android APK has been built or runtime-tested.
-- Original release signing credentials are not present. The source notes indicate signing-certificate mismatch between older APKs; do not uninstall the existing app or attempt an in-place upgrade without original signing credentials.
+## Latest local verification
+- Focused Moviebox connection tests: 4/4 passed (valid health response, invalid health payload, HTTP error, invalid URL).
+- TypeScript syntax transpilation: 31 source files checked, 0 syntax errors.
+- `git diff --check`: passed.
+- Latest local commit before this status update: `d553fc1 Add Moviebox server connection check`.
 
-The source archive contains the actual code changes and a copy of the AniCast reference pack in a separate folder.
+## Remaining blockers / unverified work
+- `expo-video` is declared in `artifacts/mobile/package.json`, but the workspace pnpm lockfile has not been regenerated. Corepack could not reach the npm registry in the current environment.
+- Full dependency installation and TypeScript semantic typecheck have not run.
+- No live Moviebox server was available; health, providers, catalogue, detail, stream resolution, and playback are not end-to-end verified.
+- No Android APK has been built or tested on a device.
+- The complete application source tree has not yet been pushed to this GitHub repository. Do not treat this status branch as the app source.
+- No APK should be distributed until lockfile, dependency, typecheck, build, live API, and playback checks pass.
+
+## API dependency
+The integration targets the documented REST contract of `faisaljs/Moviebox-API`. It is unofficial and depends on Moviebox upstream providers remaining reachable. Provider failover does not guarantee availability.
