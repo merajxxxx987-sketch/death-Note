@@ -1,0 +1,5 @@
+Original source archive SHA-256: ca3295231359e54504f228e6961bcba8b883ed585672d04bca46a16a07e5870d
+AniCast reference APK SHA-256: a901bfb6b80dc62a280a9a98470b73cf2e57c8ccb4e5a3102e4f1f769576a7c0
+
+The full SHA-256 manifest for the seven screenshots and reference APK is in the separate reference pack:
+anicast-reference-materials-2026-12-29.zip
