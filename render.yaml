@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: death-note-moviebox-api
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: moviebox-api
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: MOVIEBOX_BIND_HOST
+        value: 0.0.0.0
+      - key: MOVIEBOX_API_KEY
+        generateValue: true
